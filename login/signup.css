@@ -1,0 +1,50 @@
+body{
+    background-image: url('../login/img/bg-signup.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.form{
+    background: transparent;
+    box-shadow: none;
+    border: 1px solid #fff;
+    backdrop-filter: blur(10px);
+}
+h1{
+    color: aliceblue;
+}
+input{
+    background-color: #ffffff3e;
+    padding: 0.5rem 1rem;
+   
+}
+input:focus{
+    scale: 1;
+}
+
+.input-wrapper{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: fit-content;
+    margin: 5px 0;
+}
+.input-wrapper > label{
+    position: absolute;
+    margin:5px;
+    transition: all 0.5s;
+    pointer-events: none;
+}
+.label{
+    transform: translateY(-1.4rem);
+    transition: .5s all;
+    background: #5694ff;
+    color: #fff;
+    font-size: .8em;
+    padding: 2px 0.8rem;
+    border-radius: 2px;
+}
+.error-message{
+    color: red;
+    font-size: 0.8em;
+    margin-top: 5px;
+}

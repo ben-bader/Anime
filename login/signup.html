@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../login/signup.css">
+    <title>Anime World | Sign Up</title>
+</head>
+<body>
+    <div class="form">
+        <h1>Sign Up</h1>
+        <div class="icons">
+            <img src="img/facebook.png" alt="">
+            <img src="img/search.png" alt="">
+            <img src="img/twitch.png" alt="">
+            <img src="img/twitter.png" alt="">
+        </div>
+        <p>Or</p>
+        <form action="signup.php" method="post" class="log-in">
+           <div class="input-wrapper">
+               <label for="username">Username</label>
+               <input type="text" name="username">
+               <p class="error-message">Username must be at least 4 characters.</p>
+           </div>
+           <div class="input-wrapper">
+
+               <label for="email">email</label>
+               <input type="email" name="email">            
+               <p class="error-message">email is not valid.</p>
+           </div>
+
+           <div class="input-wrapper">
+               <label for="password">Password</label>
+               <input type="password" name="password">
+               <p class="error-message">Password must be at least 6 characters.</p>
+           </div>
+           <div class="input-wrapper">
+               <label for="confirm">Confirm Password</label>
+               <input type="password" name="confirm">
+               <p class="error-message">Must be identical to the first password.</p>
+           </div>
+            <input type="submit" name="submit" value="Sign up" class="submit"/>
+        </form>
+        <p>Already have an acount ? <a href="login.html">Log In</a></p>
+    </div>
+</body>
+ <script>
+    const inputs = document.querySelectorAll('input');
+    const form = document.querySelector('.log-in');
+    inputs.forEach(input => {
+        if (input.type !== 'submit') {
+            input.addEventListener('focus', () => {
+            input.previousElementSibling.classList.add('label');
+        });
+        input.addEventListener('blur', () => {
+            if (input.value === '') {
+                input.previousElementSibling.classList.remove('label');
+            }
+        });
+        }
+        
+    });
+    
+    form.addEventListener('submit', (e) => {
+        hideErrorMessage();
+        let valid = true;
+        
+        let username = inputs[0];
+        let email = inputs[1];
+        let password = inputs[2];
+        let confirm = inputs[3];
+        if (username.value.length < 4){
+            valid = false;
+            displayErrorMessage(username);
+        }
+        if (email.value.length < 4) {
+            valid = false;
+            displayErrorMessage(email);
+        }
+        if (password.value.length < 6) {
+            valid = false;
+            displayErrorMessage(password);
+        }
+        if (confirm.value !== password.value) {
+            valid = false;
+            displayErrorMessage(confirm);
+        }
+        
+        if (!valid) {
+            e.preventDefault();
+        }
+    });
+    
+    function displayErrorMessage(input) {
+        const error = input.nextElementSibling;
+        error.style.display = 'block';
+    }
+    function hideErrorMessage() {
+        const errors = document.querySelectorAll('.error-message');
+        errors.forEach(error => {
+            error.style.display = 'none';
+        });
+    }
+    hideErrorMessage();
+    
+ </script>
+</html>

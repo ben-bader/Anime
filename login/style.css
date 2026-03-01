@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins',sans-serif;
+    padding: 0 24rem;
+    background-color: #e9e9e9;
+}
+.form{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: #e9e9e9;
+    padding: 1.5rem;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 5px 5px 16px #c0c0c0ab,-5px -5px 16px #ffffff;
+}
+.log-in{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    
+}
+.icons{
+    display: flex;
+    gap: 2rem;
+    padding: 1rem 0;
+}
+.icons img{
+    width: 30px;
+    height: auto;
+    cursor: pointer;
+}
+a{
+    color: #2e85ff;
+}
+form{
+    width: 100%;
+}
+input{
+    padding: .5rem;
+    width: 100%;
+    font-size: 1.1em;
+    background-color: #dbdbdb;
+    border: none;
+    border-radius: 4px;
+    transition:scale .5s  ease-in-out;
+}
+input:focus{
+    outline: none;
+    scale: 1.05;
+    transition:scale .5s ease-in-out;
+}
+h1{
+    color: #3674b5;
+}
+.submit{
+    padding: .5rem 4rem;
+    font-size: 1.2em;
+    font-weight: 600;
+    background-color: #2e85ff;
+    border: none;
+    border-radius: 4px;
+    color: #fff; 
+}
+.submit:hover{
+    background-color: #3674b5;
+    transition: all .3s ease-in-out;
+    animation: hover-animation 2s infinite;
+}
+@keyframes hover-animation {
+    50%{
+        padding: .5rem 5rem;
+    }
+}
+@media screen and (max-width:1200px) {
+    body{
+        padding: 1rem;
+    }
+}
